@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prodexa — Visual Product Discovery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M6 10 16 4l10 6v12L16 28 6 22V10Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M6 10l10 6 10-6M16 16v12" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>Prodexa</h1>
+        <p>Multi-product visual recognition &amp; similarity retrieval</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="api-base-label" class="api-label"></span>
+      <button class="bag" id="bag-btn" type="button" aria-label="Demo bag" title="Demo interaction only — no checkout backend">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 12H6L5 8Zm3 0V6a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <span id="bag-count">0</span>
+      </button>
+      <span id="health-chip" class="health-chip" role="status" aria-live="polite">
+        <span class="health-dot"></span><span id="health-text">Checking API...</span>
+      </span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Main navigation">
+    <button class="tab active" id="tab-shop" role="tab" aria-selected="true" data-view="shop">Browse products</button>
+    <button class="tab" id="tab-find" role="tab" aria-selected="false" data-view="find">Find similar</button>
+  </nav>
+
+  <main>
+    <section id="view-shop" class="view active" role="tabpanel" aria-labelledby="tab-shop">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">IMAGE-POWERED PRODUCT DISCOVERY</span>
+          <h2>See something you like? Find more like it.</h2>
+          <p>Upload a product photo — or just a cropped detail such as a texture, edge or finish — and Prodexa ranks the closest catalogue matches by visual similarity.</p>
+        </div>
+        <button class="btn light" id="hero-upload" type="button">Upload an image</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-chips" id="category-filters" aria-label="Filter by category"></div>
+        <button class="btn ghost small" id="refresh-btn" type="button">Refresh</button>
+      </div>
+
+      <div class="section-head">
+        <h2>Catalogue <span id="product-count" class="count-pill">0</span></h2>
+        <span id="shop-subtitle" class="muted">Products across every indexed category</span>
+      </div>
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+      <div id="shop-empty" class="empty-state" hidden>
+        <h3>No products found</h3>
+        <p>Try a different category filter or refresh the catalogue.</p>
+      </div>
+    </section>
+
+    <section id="view-find" class="view" role="tabpanel" aria-labelledby="tab-find" hidden>
+      <div class="layout">
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>Find your match</h2>
+            <p>Upload any product photo or a cropped detail.</p>
+          </div>
+          <div class="file-drop" id="query-drop">
+            <input id="query-image" type="file" accept="image/jpeg,image/png,image/webp" />
+            <div class="file-drop-inner" id="query-inner">
+              <div class="upload-icon large" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <strong>Drop an image here</strong>
+              <span>or click to browse &middot; JPG, PNG, WebP</span>
+            </div>
+            <img id="query-preview" class="preview large" alt="Query image preview" hidden />
+          </div>
+
+          <label class="field-label" for="sample-select">Or try a sample crop</label>
+          <div class="sample-row">
+            <select id="sample-select" aria-label="Sample query crops"></select>
+            <button class="btn ghost small" id="use-sample" type="button">Try it</button>
+          </div>
+          <div class="sample-thumbs" id="sample-thumbs" aria-label="Quick sample crops"></div>
+
+          <label class="field-label" for="search-category">Restrict to category (optional)</label>
+          <select id="search-category" aria-label="Search category filter"></select>
+
+          <label class="field-label" for="top-k">Number of recommendations: <b id="top-k-value">6</b></label>
+          <input id="top-k" type="range" min="1" max="12" value="6" />
+
+          <label class="field-label" for="threshold">Minimum match: <b id="threshold-value">0.50</b></label>
+          <input id="threshold" type="range" min="0" max="1" step="0.05" value="0.5" />
+
+          <button class="btn primary full" id="search-btn" type="button">Recommend products</button>
+          <p id="query-hint" class="hint">Tip: press "Find similar" on any product to use its image as the query.</p>
+        </aside>
+
+        <section class="results-panel">
+          <div class="section-head">
+            <div>
+              <h2>Recommended for you <span id="match-count" class="count-pill">0</span></h2>
+              <p id="match-subtitle" class="muted">Matches appear here after a search</p>
+            </div>
+          </div>
+          <div id="match-grid" class="product-grid" aria-live="polite"></div>
+          <div id="match-empty" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/><path d="m20 20 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Your recommendations will show up here</h3>
+            <p>Upload an image or try one of the sample crops to get started.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>

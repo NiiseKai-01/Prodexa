@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.egg-info/
+
+# Runtime data — should not be committed
+backend/uploaded_images/*
+!backend/uploaded_images/.gitkeep
+backend/embeddings/*.index
+backend/embeddings/*.json
+!backend/embeddings/.gitkeep
+backend/*.db
+backend/*.sqlite
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

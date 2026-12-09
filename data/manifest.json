@@ -1,0 +1,222 @@
+{
+  "dataset": "clothing-demo",
+  "description": "12 clothing products and 36 cropped query images. This is one example category for Prodexa; the backend supports arbitrary product categories.",
+  "products": [
+    {
+      "sku": "CL-001",
+      "name": "Red Striped Cotton Shirt",
+      "description": "Red Striped Cotton Shirt",
+      "category": "clothing",
+      "subcategory": "shirts",
+      "attributes": {
+        "color": "red",
+        "pattern": "stripes"
+      },
+      "price": 1299,
+      "image": "products/CL-001.jpg",
+      "crops": [
+        "crops/CL-001_collar.jpg",
+        "crops/CL-001_fabric.jpg",
+        "crops/CL-001_hem.jpg"
+      ]
+    },
+    {
+      "sku": "CL-002",
+      "name": "Navy Checkered Kurta",
+      "description": "Navy Checkered Kurta",
+      "category": "clothing",
+      "subcategory": "kurtas",
+      "attributes": {
+        "color": "navy",
+        "pattern": "checks"
+      },
+      "price": 1899,
+      "image": "products/CL-002.jpg",
+      "crops": [
+        "crops/CL-002_collar.jpg",
+        "crops/CL-002_fabric.jpg",
+        "crops/CL-002_hem.jpg"
+      ]
+    },
+    {
+      "sku": "CL-003",
+      "name": "Pink Floral Summer Dress",
+      "description": "Pink Floral Summer Dress",
+      "category": "clothing",
+      "subcategory": "dresses",
+      "attributes": {
+        "color": "pink",
+        "pattern": "floral"
+      },
+      "price": 2199,
+      "image": "products/CL-003.jpg",
+      "crops": [
+        "crops/CL-003_collar.jpg",
+        "crops/CL-003_fabric.jpg",
+        "crops/CL-003_hem.jpg"
+      ]
+    },
+    {
+      "sku": "CL-004",
+      "name": "Green Polka Dot Tee",
+      "description": "Green Polka Dot Tee",
+      "category": "clothing",
+      "subcategory": "t-shirts",
+      "attributes": {
+        "color": "green",
+        "pattern": "polka dots"
+      },
+      "price": 899,
+      "image": "products/CL-004.jpg",
+      "crops": [
+        "crops/CL-004_collar.jpg",
+        "crops/CL-004_fabric.jpg",
+        "crops/CL-004_hem.jpg"
+      ]
+    },
+    {
+      "sku": "CL-005",
+      "name": "Mustard Solid Kurta",
+      "description": "Mustard Solid Kurta",
+      "category": "clothing",
+      "subcategory": "kurtas",
+      "attributes": {
+        "color": "mustard",
+        "pattern": "solid"
+      },
+      "price": 1599,
+      "image": "products/CL-005.jpg",
+      "crops": [
+        "crops/CL-005_collar.jpg",
+        "crops/CL-005_fabric.jpg",
+        "crops/CL-005_hem.jpg"
+      ]
+    },
+    {
+      "sku": "CL-006",
+      "name": "Teal Abstract Print Shirt",
+      "description": "Teal Abstract Print Shirt",
+      "category": "clothing",
+      "subcategory": "shirts",
+      "attributes": {
+        "color": "teal",
+        "pattern": "abstract"
+      },
+      "price": 1799,
+      "image": "products/CL-006.jpg",
+      "crops": [
+        "crops/CL-006_collar.jpg",
+        "crops/CL-006_fabric.jpg",
+        "crops/CL-006_hem.jpg"
+      ]
+    },
+    {
+      "sku": "CL-007",
+      "name": "Monochrome Stripe Tee",
+      "description": "Monochrome Stripe Tee",
+      "category": "clothing",
+      "subcategory": "t-shirts",
+      "attributes": {
+        "color": "black",
+        "pattern": "stripes"
+      },
+      "price": 999,
+      "image": "products/CL-007.jpg",
+      "crops": [
+        "crops/CL-007_collar.jpg",
+        "crops/CL-007_fabric.jpg",
+        "crops/CL-007_hem.jpg"
+      ]
+    },
+    {
+      "sku": "CL-008",
+      "name": "Royal Blue Floral Dress",
+      "description": "Royal Blue Floral Dress",
+      "category": "clothing",
+      "subcategory": "dresses",
+      "attributes": {
+        "color": "blue",
+        "pattern": "floral"
+      },
+      "price": 2499,
+      "image": "products/CL-008.jpg",
+      "crops": [
+        "crops/CL-008_collar.jpg",
+        "crops/CL-008_fabric.jpg",
+        "crops/CL-008_hem.jpg"
+      ]
+    },
+    {
+      "sku": "CL-009",
+      "name": "Lavender Checked Shirt",
+      "description": "Lavender Checked Shirt",
+      "category": "clothing",
+      "subcategory": "shirts",
+      "attributes": {
+        "color": "lavender",
+        "pattern": "checks"
+      },
+      "price": 1699,
+      "image": "products/CL-009.jpg",
+      "crops": [
+        "crops/CL-009_collar.jpg",
+        "crops/CL-009_fabric.jpg",
+        "crops/CL-009_hem.jpg"
+      ]
+    },
+    {
+      "sku": "CL-010",
+      "name": "Coral Polka Midi Dress",
+      "description": "Coral Polka Midi Dress",
+      "category": "clothing",
+      "subcategory": "dresses",
+      "attributes": {
+        "color": "coral",
+        "pattern": "polka dots"
+      },
+      "price": 1999,
+      "image": "products/CL-010.jpg",
+      "crops": [
+        "crops/CL-010_collar.jpg",
+        "crops/CL-010_fabric.jpg",
+        "crops/CL-010_hem.jpg"
+      ]
+    },
+    {
+      "sku": "CL-011",
+      "name": "Olive Solid Cotton Kurta",
+      "description": "Olive Solid Cotton Kurta",
+      "category": "clothing",
+      "subcategory": "kurtas",
+      "attributes": {
+        "color": "olive",
+        "pattern": "solid"
+      },
+      "price": 1499,
+      "image": "products/CL-011.jpg",
+      "crops": [
+        "crops/CL-011_collar.jpg",
+        "crops/CL-011_fabric.jpg",
+        "crops/CL-011_hem.jpg"
+      ]
+    },
+    {
+      "sku": "CL-012",
+      "name": "Burgundy Abstract Dress",
+      "description": "Burgundy Abstract Dress",
+      "category": "clothing",
+      "subcategory": "dresses",
+      "attributes": {
+        "color": "burgundy",
+        "pattern": "abstract"
+      },
+      "price": 2299,
+      "image": "products/CL-012.jpg",
+      "crops": [
+        "crops/CL-012_collar.jpg",
+        "crops/CL-012_fabric.jpg",
+        "crops/CL-012_hem.jpg"
+      ]
+    }
+  ]
+}

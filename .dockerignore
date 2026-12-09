@@ -1,0 +1,15 @@
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+.git
+.gitignore
+.env
+*.md
+backend/uploaded_images/*
+!backend/uploaded_images/.gitkeep
+backend/embeddings/*.index
+backend/embeddings/*.json
+!backend/embeddings/.gitkeep
+backend/tests
+.venv
+venv

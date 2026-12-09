@@ -1,0 +1,68 @@
+# All versions below are minimum floors (>=), not exact pins, so `pip
+# install` resolves whatever the currently-available compatible release
+# is rather than failing when an old exact pin gets superseded or
+# yanked from PyPI (as happened with the original torch/torchvision
+# pins). Known-good versions as of July 2026 are noted in comments.
+#
+# IMPORTANT — torch/torchvision are NOT listed in this file.
+# This project runs on CPU (see DEVICE=cpu in .env). The default PyPI
+# wheel for torch bundles the full NVIDIA CUDA runtime (~2-3GB) even
+# when no GPU is present. Install the CPU-only build FIRST, from
+# PyTorch's own index, before installing this file:
+#
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu --break-system-packages
+#   pip install -r requirements.txt --break-system-packages
+#
+# See README.md for the full setup sequence and why this matters.
+
+# --- Web framework ---
+fastapi>=0.115.0        # known-good: 0.115.6 / 0.136.1
+uvicorn[standard]>=0.34.0
+python-multipart>=0.0.20
+
+# --- Validation / settings ---
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+
+# --- Database ---
+sqlalchemy>=2.0.36
+alembic>=1.14.0
+psycopg2-binary>=2.9.10
+
+# --- AI / ML ---
+# torch/torchvision are installed separately (CPU-only build) — see the
+# note at the top of this file. Do not add them back here with a plain
+# `pip install -r requirements.txt`, or pip will silently pull the
+# default CUDA-bundled wheel from PyPI instead.
+#
+# transformers v5.0 (Jan 2026) was a major breaking rewrite (TF/Flax
+# backends removed, FeatureExtractor -> ImageProcessor, image
+# processors now require torchvision, etc.) — the AutoModel /
+# AutoImageProcessor / pooler_output usage in app/ai/dinov2_model.py
+# is confirmed compatible with the v5 line, but capped below 6.0 so a
+# future v6 rewrite doesn't silently break this project.
+transformers>=5.13.0,<6.0.0
+# faiss-cpu 1.10+ requires numpy 2.x (older faiss-cpu releases required
+# numpy<2 — do not cap numpy below 2.0 or pip's resolver will backtrack
+# to an incompatible faiss-cpu build).
+faiss-cpu~=1.14.0
+Pillow>=11.0.0,<12.0.0
+numpy>=2.0.0,<3.0.0
+opencv-python-headless>=4.10.0,<5.0.0
+
+# --- Async / background tasks (optional, used for bulk + rebuild) ---
+celery>=5.4.0
+redis>=5.2.1
+
+# --- Utilities ---
+python-dotenv>=1.0.1
+structlog>=24.4.0
+aiofiles>=24.1.0
+
+# --- Rate limiting ---
+slowapi>=0.1.9
+
+# --- Testing ---
+pytest>=8.3.4
+pytest-asyncio>=0.25.0
+httpx>=0.28.1
